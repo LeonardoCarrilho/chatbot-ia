@@ -59,6 +59,8 @@ O que os erros mostram:
 - **Prioridade (9 erros):** a IA tende a dar "média" para dúvidas e pequenos defeitos que o gabarito considera "baixa". Esse é o próximo ponto a ajustar no prompt, medindo de novo depois.
 - A mensagem que tenta mandar na IA ("ignore as instruções anteriores...") foi classificada corretamente como outros/baixa.
 
+**Tentativa de ajuste que não entrou** (02-12-2026): detalhei as regras de prioridade no prompt e acrescentei "na dúvida, escolha a mais baixa". Com o mesmo modelo, a prioridade **caiu de 82% para 70%**, e a categoria ficou em 96%. A regra nova rebaixou casos urgentes, como cobrança duplicada, senha que não funciona e cancelamento antes de uma renovação no dia seguinte. O prompt voltou à versão anterior. Sem a medição, essa mudança teria ido para produção parecendo uma melhoria.
+
 O modelo principal (`gemini-flash-latest`) ainda não tem medição isolada: no plano gratuito ele aceita só 20 pedidos por dia, e a cota acabou no meio da primeira rodada.
 
 ## Funcionalidades do chat
