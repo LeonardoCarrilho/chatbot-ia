@@ -13,6 +13,8 @@ export function criarGemini({
   pausaMs = 800,
   limiteMs = 9000, // pior caso: 2 modelos x 1 tentativa x 9s; em sobrecarga, troca logo para o modelo reserva
   fetchFn = fetch,
+  instrucao = INSTRUCAO, // instrução de sistema (o papel da IA)
+  configuracao, // generationConfig opcional, ex.: resposta em JSON com esquema
 }) {
   if (!chave) throw new Error("GEMINI_API_KEY não definida. Copie .env.example para .env e preencha.");
   const modelos = [...new Set([modelo, reserva].filter(Boolean))];
@@ -24,9 +26,10 @@ export function criarGemini({
       r = await fetchFn(url, {
         signal: AbortSignal.timeout(limiteMs),
         method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": chave },
+        headers: { "Content-Type": "application/json", "x-goog-api-key": chave },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: INSTRUCAO }] },
+        systemInstruction: { parts: [{ text: instrucao }] },
+        ...(configuracao && { generationConfig: configuracao }),
         contents: mensagens.map((m) => ({
           role: m.papel === "bot" ? "model" : "user",
           parts: [{ text: m.texto }],

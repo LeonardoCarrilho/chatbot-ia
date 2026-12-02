@@ -66,9 +66,12 @@ export default function App() {
     <div className="app">
       <header>
         <h1>Conversa <span>com IA</span></h1>
-        {mensagens.length > 0 && (
-          <button className="limpar" onClick={() => { setMensagens([]); setExemplo(false); setErro(""); }}>Nova conversa</button>
-        )}
+        <div className="acoes-topo">
+          <a className="limpar" href="#triagem">Triagem de atendimento</a>
+          {mensagens.length > 0 && (
+            <button className="limpar" onClick={() => { setMensagens([]); setExemplo(false); setErro(""); }}>Nova conversa</button>
+          )}
+        </div>
       </header>
 
       <main className="conversa" aria-live="polite">

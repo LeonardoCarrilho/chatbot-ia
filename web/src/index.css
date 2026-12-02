@@ -40,3 +40,51 @@ button { font: inherit; cursor: pointer; border: 0; border-radius: 999px; }
 .entrada button:disabled { opacity: .45; cursor: not-allowed; }
 footer { text-align: center; font-size: .8rem; color: var(--suave); padding-bottom: 12px; }
 @media (prefers-reduced-motion: reduce) { .digitando span { animation: none; } }
+/* Navegação entre chat e triagem */
+.acoes-topo { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+a.limpar { text-decoration: none; border-radius: 999px; font-size: .95rem; white-space: nowrap; }
+header { gap: 12px; }
+@media (max-width: 480px) { header { flex-wrap: wrap; } .acoes-topo { justify-content: flex-start; } }
+
+/* Triagem de atendimento: página que rola, em vez da altura fixa do chat */
+.app.triagem { height: auto; min-height: 100dvh; }
+.triagem .intro { color: var(--suave); line-height: 1.6; margin-bottom: 14px; }
+.triagem .entrada { margin-bottom: 8px; }
+.exemplos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; font-size: .9rem; color: var(--suave); }
+.exemplos .sugestao { padding: 7px 14px; font-size: .88rem; }
+.exemplos .sugestao:disabled { opacity: .5; cursor: wait; }
+.ok { background: #e3f1e6; color: #2f5d3a; padding: 9px 14px; border-radius: 12px; margin-bottom: 8px; }
+.painel { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; margin: 6px 0 16px; }
+.contador { background: var(--papel); border: 1px solid var(--fio); border-top: 4px solid var(--cor, var(--lilas)); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; }
+.contador strong { font-size: 1.5rem; font-weight: 600; }
+.contador span { font-size: .82rem; color: var(--suave); }
+.contador.pendentes { --cor: #c98a2b; }
+.cat-financeiro { --cor: #3f7fbf; } .cat-acesso { --cor: #7a6bc4; } .cat-cancelamento { --cor: #b8584f; }
+.cat-tecnico { --cor: #3c8f7c; } .cat-outros { --cor: #8a8599; }
+.barra { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; margin-bottom: 12px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 6px; }
+.filtros button { background: transparent; border: 1px solid var(--fio); color: var(--suave); padding: 6px 13px; font-size: .88rem; }
+.filtros button.ativo { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.mini { background: var(--papel); border: 1px solid var(--fio); color: var(--tinta); padding: 6px 14px; font-size: .88rem; }
+.mini:hover { border-color: var(--lilas); }
+.mini.cheio { background: var(--lilas); border-color: var(--lilas); color: #fff; }
+.mini:disabled { opacity: .45; cursor: not-allowed; }
+.tickets { display: flex; flex-direction: column; gap: 12px; padding-bottom: 20px; }
+.vazio { color: var(--suave); text-align: center; padding: 28px; border: 1px dashed var(--fio); border-radius: 16px; }
+.ticket { background: var(--papel); border: 1px solid var(--fio); border-left: 5px solid var(--lilas); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; }
+.ticket.pendente { border-left-color: #c98a2b; }
+.ticket.manual { border-left-color: var(--tinta); }
+.ticket-topo { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .82rem; }
+.ticket-id { font-weight: 600; color: var(--suave); }
+.ticket-status { margin-left: auto; color: var(--suave); }
+.selo { padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--cor, var(--lilas)) 15%, white); color: color-mix(in srgb, var(--cor, var(--lilas)) 80%, black); font-weight: 500; }
+.pri-alta { --cor: #b8584f; } .pri-media { --cor: #c98a2b; } .pri-baixa { --cor: #3c8f7c; }
+.ticket-texto { line-height: 1.55; }
+.ticket-assunto { font-size: .92rem; color: var(--suave); }
+.sugerida { background: var(--fundo); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.sugerida span { font-size: .78rem; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
+.sugerida p { line-height: 1.55; }
+.motivo { font-size: .88rem; color: #8a5a12; background: #fbf1df; padding: 7px 11px; border-radius: 10px; }
+.manual { display: flex; flex-wrap: wrap; gap: 8px; }
+.manual select { font: inherit; font-size: .88rem; padding: 6px 10px; border: 1px solid var(--fio); border-radius: 10px; background: var(--papel); color: var(--tinta); }
+.corrigir { align-self: flex-start; }
