@@ -5,7 +5,8 @@ import { criarTriador, INSTRUCAO_TRIAGEM, CONFIGURACAO } from "./triagem.js";
 import { conectarAtendimentos } from "./atendimentos.js";
 
 export async function criarServicos(env = process.env) {
-  const base = { chave: env.GEMINI_API_KEY, modelo: env.GEMINI_MODEL || undefined };
+  // GEMINI_RESERVA vazia desliga o modelo reserva (usado na avaliação, para medir um modelo só).
+  const base = { chave: env.GEMINI_API_KEY, modelo: env.GEMINI_MODEL || undefined, reserva: env.GEMINI_RESERVA };
   const responder = criarGemini(base);
   const classificar = criarTriador(criarGemini({ ...base, instrucao: INSTRUCAO_TRIAGEM, configuracao: CONFIGURACAO }));
   const atendimentos = await conectarAtendimentos(env);

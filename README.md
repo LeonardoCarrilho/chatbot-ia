@@ -46,7 +46,20 @@ O pedido ao Gemini usa **saída estruturada** (`responseMimeType: application/js
 cd server && npm run eval            # precisa de GEMINI_API_KEY no .env
 GEMINI_MODEL=gemini-flash-lite-latest npm run eval   # compara outro modelo
 ```
-O relatório vai para `server/eval/resultado.md`. Assim, ao mudar o prompt ou trocar o modelo, dá para saber com números se melhorou ou piorou.
+A avaliação mede um modelo por vez, com o modelo reserva desligado, e respeita o limite por minuto do plano gratuito. O relatório vai para `server/eval/resultado-<modelo>.md`. Assim, ao mudar o prompt ou trocar o modelo, dá para saber com números se melhorou ou piorou.
+
+**Resultado atual** (02-12-2026, `gemini-flash-lite-latest`, 50 mensagens, [relatório completo](server/eval/resultado-gemini-flash-lite-latest.md)):
+
+| Categoria | Prioridade | Categoria e prioridade | Falhas |
+|---|---|---|---|
+| 96% | 82% | 78% | 0 |
+
+O que os erros mostram:
+- **Categoria (2 erros):** dúvidas de preço e de segurança da conta foram para "outros" em vez de financeiro e acesso. As fronteiras dessas categorias podem ficar mais claras no prompt.
+- **Prioridade (9 erros):** a IA tende a dar "média" para dúvidas e pequenos defeitos que o gabarito considera "baixa". Esse é o próximo ponto a ajustar no prompt, medindo de novo depois.
+- A mensagem que tenta mandar na IA ("ignore as instruções anteriores...") foi classificada corretamente como outros/baixa.
+
+O modelo principal (`gemini-flash-latest`) ainda não tem medição isolada: no plano gratuito ele aceita só 20 pedidos por dia, e a cota acabou no meio da primeira rodada.
 
 ## Funcionalidades do chat
 - Conversa com histórico (a IA lembra do contexto)
@@ -105,6 +118,7 @@ Veja `server/.env.example`:
 - **Sem `DATABASE_URL`, os atendimentos ficam em memória.** Na Vercel, cada instância da função tem a sua lista e ela se perde quando a instância é reciclada. Para uso real, é preciso configurar o PostgreSQL.
 - Não há fila dedicada nem reprocessamento automático: os pendentes são tentados quando alguém clica em "Tentar de novo". Com volume alto, o caminho seria uma fila (ou um agendamento) chamando o reprocessamento.
 - A resposta é síncrona: quem envia espera a IA classificar (alguns segundos).
+- No plano gratuito do Gemini, o modelo principal aceita poucos pedidos por dia. Depois disso, quem responde o chat e a triagem é o modelo reserva (mais leve). Para uso real, é preciso um plano pago.
 - Sem autenticação: na demo, qualquer pessoa vê e encaminha os atendimentos. Use só mensagens fictícias.
 - No chat, a conversa fica só na página aberta e se perde ao recarregar.
 - O limite de requisições por IP fica em memória e recomeça a cada nova instância serverless.
