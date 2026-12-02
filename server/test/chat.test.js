@@ -107,9 +107,14 @@ test("sobrecarga persistente vira 503 com mensagem amigável", async () => {
 });
 
 test("chamada que não responde é interrompida e conta como sobrecarga", async () => {
-  // fetch que só termina quando o sinal de tempo-limite dispara
+  // fetch que só termina quando o sinal de tempo-limite dispara.
+  // O intervalo imita a conexão aberta de um fetch real: no Node 22 o timer do
+  // AbortSignal.timeout não segura o processo, e o teste terminaria antes do aborto.
   const travado = (url, { signal }) =>
-    new Promise((_, falhar) => signal.addEventListener("abort", () => falhar(signal.reason)));
+    new Promise((_, falhar) => {
+      const conexao = setInterval(() => {}, 1000);
+      signal.addEventListener("abort", () => { clearInterval(conexao); falhar(signal.reason); });
+    });
   const responder = criarGemini({ chave: "k", limiteMs: 50, pausaMs: 1, fetchFn: travado });
   const inicio = Date.now();
   await assert.rejects(responder([{ papel: "usuario", texto: "oi" }]), (e) => e.sobrecarga && /sem resposta/.test(e.message));
