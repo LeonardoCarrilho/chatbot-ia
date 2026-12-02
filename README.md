@@ -1,5 +1,7 @@
 # 🤖 ChatBot com IA
 
+[![Testes](https://github.com/LeonardoCarrilho/chatbot-ia/actions/workflows/ci.yml/badge.svg)](https://github.com/LeonardoCarrilho/chatbot-ia/actions/workflows/ci.yml)
+
 Chat com inteligência artificial: front-end em **React**, back-end em **Node.js + Express** e respostas do **Google Gemini**.
 
 🔗 **Ao vivo:** https://chatbot-ia-amber.vercel.app
@@ -30,6 +32,21 @@ A chave da API fica só no servidor; o navegador nunca a vê.
    npm install && npm run dev          # http://localhost:5173
    ```
 Requer Node.js 20.6 ou mais recente.
+
+## Como testar
+```bash
+cd server && npm install && npm test
+```
+Os testes usam uma IA simulada, sem chamar o Gemini nem gastar cota. Rodam a cada push no GitHub Actions.
+
+## Variáveis de ambiente
+Veja `server/.env.example`: `GEMINI_API_KEY` (obrigatória), `GEMINI_MODEL`, `PORT` e `WEB_ORIGIN`.
+
+## Limitações conhecidas
+- A conversa fica só na página aberta e se perde ao recarregar; nada é salvo no servidor.
+- Se o Gemini e o modelo reserva estiverem indisponíveis, a mensagem não é guardada para nova tentativa.
+- Não há medição da qualidade das respostas (conjunto de avaliação) nem autenticação.
+- O limite de requisições por IP fica em memória e recomeça a cada nova instância serverless.
 
 Projeto do módulo bônus de projetos full stack do curso Full Stack Turbo (TipsCode).
 
